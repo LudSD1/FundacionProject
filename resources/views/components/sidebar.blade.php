@@ -15,19 +15,22 @@
             ['route' => 'aportesLista',           'icon' => 'bi bi-wallet-fill',          'text' => 'Lista de Pagos'],
             ['route' => 'AsignarCurso',           'icon' => 'bi bi-person-lines-fill',    'text' => 'Asignación de Cursos'],
             ['route' => 'lista.cursos.congresos', 'icon' => 'bi bi-backpack2-fill',       'text' => 'Cursos/Congresos'],
+            ['route' => 'ranking.estudiantes',    'icon' => 'bi bi-trophy-fill',          'text' => 'Ranking de Estudiantes'],
         ],
         'Docente' => [
             ['route' => 'Inicio',                'icon' => 'bi bi-house-door-fill',      'text' => 'Mis Cursos'],
-            ['route' => 'AsignarCurso',          'icon' => 'bi bi-key-fill',             'text' => 'Asignación de Cursos'],
+
             ['route' => 'sumario',               'icon' => 'bi bi-graph-up',             'text' => 'Sumario'],
             ['route' => 'lista.cursos.congresos','icon' => 'bi bi-backpack2-fill',        'text' => 'Cursos/Congresos'],
             ['route' => 'calendario',            'icon' => 'bi bi-calendar-event-fill',  'text' => 'Calendario'],
+            ['route' => 'ranking.estudiantes',   'icon' => 'bi bi-trophy-fill',          'text' => 'Ranking de Estudiantes'],
         ],
         'Estudiante' => [
             ['route' => 'Inicio',                'icon' => 'bi bi-house-door-fill',      'text' => 'Mis Cursos'],
             ['route' => 'pagos',                 'icon' => 'bi bi-wallet-fill',          'text' => 'Pagos y Facturación'],
             ['route' => 'lista.cursos.congresos','icon' => 'bi bi-backpack2-fill',        'text' => 'Cursos/Congresos'],
             ['route' => 'calendario',            'icon' => 'bi bi-calendar-event-fill',  'text' => 'Calendario'],
+            ['route' => 'ranking.estudiantes',   'icon' => 'bi bi-trophy-fill',          'text' => 'Ranking de Estudiantes'],
         ],
     ];
 

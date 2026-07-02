@@ -143,27 +143,7 @@ Route::group(['middleware' => ['role:Docente|Administrador', 'verified']], funct
     Route::delete('QuitarRecursoSubtema/{id}', [RecursoSubtemaController::class, 'delete'])->name('eliminarRecursosSubtemaPost');
     Route::get('RestaurarRecursoSubtema/{id}', [RecursoSubtemaController::class, 'restore'])->name('restaurarRecursoSubtema');
 
-    //AsignarCursos
-    Route::get('/AsignarCursos', [InscritosController::class, 'index'])->name('AsignarCurso');
-    Route::post('/AsignarCursos', [InscritosController::class, 'store'])->name('inscribir');
-    //QuitarInscripcion
 
-    Route::post('/quitarInscripcion/{id}', [InscritosController::class, 'quitarInscripcion'])->name('quitarInscripcion');
-
-    Route::get('/RestaurarInscripcion/{id}', [InscritosController::class, 'restaurarInscrito'])->name('restaurarIncripcion');
-    //ListaDeInscritos
-    Route::get('listaRetirados/cursoid={id}', [CursosController::class, 'listaRetirados'])->name('listaretirados');
-    // Retirar estudiantes masivamente
-    Route::post('/cursos/retirar-masivo', [InscritosController::class, 'retirarEstudiantesMasivo'])
-        ->name('cursos.retirarMasivo');
-
-    // Restaurar estudiantes masivamente
-    Route::post('/cursos/restaurar-masivo', [InscritosController::class, 'restaurarEstudiantesMasivo'])
-        ->name('cursos.restaurarMasivo');
-
-    // Restaurar todos los estudiantes de un curso
-    Route::post('/cursos/{cursoId}/restaurar-todos', [InscritosController::class, 'restaurarTodosEstudiantes'])
-        ->name('cursos.restaurarTodos');
     //ASISTENCIA
     Route::get('listaAsistencia/cursoid={id}', [AsistenciaController::class, 'show'])->name('asistencias');
     // Route::get('DarAsistencia/cursoid={id}', [AsistenciaController::class, 'index2'])->name('darasistencias');

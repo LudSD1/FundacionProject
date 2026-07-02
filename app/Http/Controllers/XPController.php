@@ -8,6 +8,8 @@ use App\Models\Level;
 use App\Services\XPService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 class XPController extends Controller
 {
@@ -24,7 +26,7 @@ class XPController extends Controller
         $inscripciones = $user->inscritos()->with(['cursos'])->get();
         
         // Obtener historial de XP y calcular total
-        $xpHistory = \DB::table('xp_events')
+        $xpHistory = DB::table('xp_events')
             ->where('users_id', $user->id)
             ->orderBy('created_at', 'desc')
             ->get();
@@ -63,5 +65,25 @@ class XPController extends Controller
             'xpHistory',
             'inscripciones'
         ));
+    }
+
+    public function ranking()
+    {
+        $users = User::role('Estudiante')->with('inscritos')->get()->map(function($user) {
+            // Obtener logros a través de las inscripciones del usuario
+            $inscritosIds = $user->inscritos->pluck('id');
+            $user->achievements = \App\Models\Achievement::whereHas('inscritos', function($query) use ($inscritosIds) {
+                $query->whereIn('inscrito_id', $inscritosIds);
+            })->get();
+
+            $totalXP = DB::table('xp_events')->where('users_id', $user->id)->sum('xp');
+            $currentLevel = Level::getCurrentLevel($totalXP);
+            $user->total_xp_score = $totalXP;
+            $user->current_level_number = $currentLevel ? $currentLevel->level_number : 1;
+            $user->current_level_title = $currentLevel ? $currentLevel->title : 'Novato';
+            return $user;
+        })->sortByDesc('total_xp_score')->values();
+
+        return view('perfil.ranking', compact('users'));
     }
 }

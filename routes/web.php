@@ -201,6 +201,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/actividad/{actividad}/completar', [ActividadController::class, 'completarActividad'])->name('actividad.completar');
         Route::get('/perfil/xp', [XPController::class, 'index'])->name('perfil.xp');
         Route::get('/profile/achievements', [AchievementController::class, 'index'])->name('profile.achievements');
+        Route::get('/ranking-estudiantes', [XPController::class, 'ranking'])->name('ranking.estudiantes');
         //CAMBIARCONTRASEÑA
         Route::get('CambiarContrasena/{id}', [UserController::class, 'EditPasswordIndex'])->name('CambiarContrasena');
         Route::post('CambiarContrasena/{id}', [UserController::class, 'CambiarContrasena'])->name('cambiarContrasenaPost');

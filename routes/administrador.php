@@ -75,4 +75,14 @@ use App\Http\Controllers\EnrollmentTrendsController;
         Route::post('/backups', [AdministradorController::class, 'createBackup'])->name('admin.backup.create');
         Route::get('/backups/download/{filename}', [AdministradorController::class, 'downloadBackup'])->name('admin.backup.download');
         Route::delete('/backups/{filename}', [AdministradorController::class, 'deleteBackup'])->name('admin.backup.delete');
+
+        // AsignarCursos (Movido desde docente.php)
+        Route::get('/AsignarCursos', [InscritosController::class, 'index'])->name('AsignarCurso');
+        Route::post('/AsignarCursos', [InscritosController::class, 'store'])->name('inscribir');
+        Route::post('/quitarInscripcion/{id}', [InscritosController::class, 'quitarInscripcion'])->name('quitarInscripcion');
+        Route::get('/RestaurarInscripcion/{id}', [InscritosController::class, 'restaurarInscrito'])->name('restaurarIncripcion');
+        Route::get('listaRetirados/cursoid={id}', [CursosController::class, 'listaRetirados'])->name('listaretirados');
+        Route::post('/cursos/retirar-masivo', [InscritosController::class, 'retirarEstudiantesMasivo'])->name('cursos.retirarMasivo');
+        Route::post('/cursos/restaurar-masivo', [InscritosController::class, 'restaurarEstudiantesMasivo'])->name('cursos.restaurarMasivo');
+        Route::post('/cursos/{cursoId}/restaurar-todos', [InscritosController::class, 'restaurarTodosEstudiantes'])->name('cursos.restaurarTodos');
     });

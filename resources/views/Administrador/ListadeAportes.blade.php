@@ -121,6 +121,14 @@
                                 </td>
 
                                 <td class="text-center">
+                                    @php
+                                        $inscrito = \App\Models\Inscritos::where('cursos_id', $aporte->cursos_id)
+                                                                         ->where('estudiante_id', $aporte->estudiante_id)
+                                                                         ->first();
+                                        $habilitado = $inscrito ? $inscrito->pago_completado : false;
+                                    @endphp
+
+                                    @if(!$habilitado)
                                     <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 confirm-pago-btn"
                                         style="background: var(--gradient-primary) !important; border: none;"
                                         data-id="{{ $aporte->id }}"
@@ -129,6 +137,11 @@
                                         data-curso="{{ $aporte->curso->nombreCurso }}" title="Confirmar pago">
                                         <i class="fas fa-check-circle me-1"></i> Confirmar
                                     </button>
+                                    @else
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fw-bold" title="El pago ya fue confirmado">
+                                        <i class="fas fa-check-double me-1"></i> Habilitado
+                                    </span>
+                                    @endif
                                 </td>
                             </tr>
 

@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
 
             // 3. Usuarios iniciales
             Administrador::class, // Usuario administrador y docentes iniciales
+            EstudiantesYDocentesSeeder::class, // Genera 10 estudiantes y 5 docentes automáticamente
 
             // 4. Gamificación
             AchievementsTableSeeder::class, // Logros del sistema
@@ -41,10 +42,12 @@ class DatabaseSeeder extends Seeder
             // 5. Contenido inicial
             CursoSeeeder::class, // Cursos de ejemplo
             CursosSeeder::class, // Cursos adicionales
+            CourseContentSeeder::class, // Contenido de TODOS LOS CURSOS (temas, recursos, cuestionarios y tareas)
             RecursosSeeder::class, // Recursos educativos iniciales
             ExpositoresSeeder::class, // Expositores iniciales
 
-
+            // 6. Progreso, Inscripciones y Notas de prueba
+            SimulateCourseDataSeeder::class, // Inscribe automáticamente a los alumnos creados y procesa sus certificados
         ]);
     }
 }

@@ -32,14 +32,7 @@
                     </div>
                 </div>
             </div>
-
-            {{-- ============================================================
-     Tabla de Calificaciones — versión optimizada
-     ============================================================ --}}
-
             <div class="cal-wrap mt-3">
-
-                {{-- Barra superior: título + filtros --}}
                 <div class="cal-topbar d-flex flex-wrap justify-content-between align-items-center gap-3">
                     <div class="d-flex align-items-center flex-wrap gap-2">
                         <span class="cal-title">{{ $actividad->titulo }}</span>
