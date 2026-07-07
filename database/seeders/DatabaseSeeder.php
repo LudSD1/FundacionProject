@@ -48,6 +48,7 @@ class DatabaseSeeder extends Seeder
 
             // 6. Progreso, Inscripciones y Notas de prueba
             SimulateCourseDataSeeder::class, // Inscribe automáticamente a los alumnos creados y procesa sus certificados
+            ForosSeeder::class, // Foros y mensajes de discusión
         ]);
     }
 }

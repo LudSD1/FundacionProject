@@ -14,7 +14,9 @@ use Illuminate\Support\Facades\Mail;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use App\Services\SiatSimulationService;
 use App\Models\Factura;
-
+use App\Exports\AportesExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
 class AportesController extends Controller
 {
     protected $siatService;
@@ -624,5 +626,52 @@ class AportesController extends Controller
         $qrCodeBase64 = base64_encode($qrSvg);
 
         return view('aportes.factura_siat', compact('factura', 'aporte', 'qrCodeBase64'));
+    }
+
+    public function exportExcel(Request $request)
+    {
+        $fechaInicio = $request->input('fecha_inicio');
+        $fechaFin = $request->input('fecha_fin');
+
+        return Excel::download(new AportesExport($fechaInicio, $fechaFin), 'reporte_pagos_' . now()->format('Ymd_Hi') . '.xlsx');
+    }
+
+    public function exportPdf(Request $request)
+    {
+        $fechaInicio = $request->input('fecha_inicio');
+        $fechaFin = $request->input('fecha_fin');
+
+        $query = Aportes::with(['user', 'curso']);
+
+        if ($fechaInicio && $fechaFin) {
+            $query->whereBetween('created_at', [
+                Carbon::parse($fechaInicio)->startOfDay(),
+                Carbon::parse($fechaFin)->endOfDay()
+            ]);
+        }
+
+        $aportes = $query->orderBy('created_at', 'desc')->get();
+
+        // Evitar error de MPDF de PCRE Backtrack Limit y límite de tiempo para reportes masivos
+        ini_set("pcre.backtrack_limit", "10000000");
+        ini_set('memory_limit', '512M');
+        set_time_limit(300); // 5 minutos de tiempo maximo de ejecucion
+
+        $html = view('aportes.pdf_report', compact('aportes', 'fechaInicio', 'fechaFin'))->render();
+        
+        $mpdf = new \Mpdf\Mpdf([
+            'format' => 'A4',
+            'margin_left' => 15,
+            'margin_right' => 15,
+            'margin_top' => 15,
+            'margin_bottom' => 15,
+        ]);
+        
+        $mpdf->SetTitle('Reporte de Pagos');
+        $mpdf->WriteHTML($html);
+        
+        return response($mpdf->Output('', "S"))
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'attachment; filename="reporte_pagos_' . now()->format('Ymd_Hi') . '.pdf"');
     }
 }

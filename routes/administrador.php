@@ -64,6 +64,8 @@ use App\Http\Controllers\EnrollmentTrendsController;
         Route::get('/ListaEstudiante', [MenuController::class, 'ListaEstudiantes'])->name('ListaEstudiantes');
         Route::get('/ListaEstudianteEliminados', [MenuController::class, 'ListaEstudiantesEliminados'])->name('ListaEstudiantesEliminados');
         Route::get('/ListaPagos', [MenuController::class, 'ListaAportes'])->name('aportesLista');
+        Route::get('/ListaPagos/export/excel', [AportesController::class, 'exportExcel'])->name('pagos.export.excel');
+        Route::get('/ListaPagos/export/pdf', [AportesController::class, 'exportPdf'])->name('pagos.export.pdf');
         Route::put('/ActualizarPago/{codigopago}', [AportesController::class, 'actualizarPago'])->name('pagos.update');
         // Rutas para métodos de pago
         Route::resource('payment-methods', PaymentMethodController::class);

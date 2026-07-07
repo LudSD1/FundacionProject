@@ -11,7 +11,10 @@
                 <h2 class="tbl-hero-title">Gestión de Pagos</h2>
                 <p class="tbl-hero-sub">Supervise y confirme los aportes realizados por los estudiantes</p>
             </div>
-            <div class="tbl-hero-controls">
+            <div class="tbl-hero-controls gap-2 d-flex">
+                <button type="button" class="tbl-hero-btn text-dark bg-white border shadow-sm" data-bs-toggle="modal" data-bs-target="#exportModal">
+                    <i class="fas fa-file-export text-success"></i> Exportar Reporte
+                </button>
                 <a href="{{ route('registrarpagoadmin') }}" class="tbl-hero-btn tbl-hero-btn-primary shadow-sm">
                     <i class="fas fa-plus-circle"></i> Registrar Pago
                 </a>
@@ -40,6 +43,7 @@
                             <th><div class="th-content">Fecha de Registro</div></th>
                             <th><div class="th-content">Monto Total</div></th>
                             <th><div class="th-content">Monto Pagado</div></th>
+                            <th><div class="th-content">Saldo (Deuda)</div></th>
                             <th class="text-center"><div class="th-content text-center w-100">Documentos</div></th>
                             <th class="text-center"><div class="th-content text-center w-100">Gestión</div></th>
                             <th class="text-center"><div class="th-content text-center w-100">Acción</div></th>
@@ -58,7 +62,11 @@
                                         <div>
                                             <div class="fw-bold text-dark">{{ $aporte->datosEstudiante }}</div>
                                             <div class="text-muted small">
-                                                <i class="fas fa-book-open me-1"></i> {{ $aporte->curso->nombreCurso }}
+                                                <i class="fas fa-book-open me-1"></i> {{ $aporte->curso->nombreCurso ?? 'N/A' }}
+                                            </div>
+                                            <div class="text-muted small mt-1">
+                                                <i class="fas fa-hashtag me-1"></i> Cód: {{ $aporte->codigopago ?? 'N/A' }} 
+                                                @if($aporte->tipopago) | <i class="fas fa-money-check ms-1 me-1"></i> {{ $aporte->tipopago }} @endif
                                             </div>
                                         </div>
                                     </div>
@@ -82,6 +90,18 @@
                                     <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fw-bold">
                                         {{ number_format($aporte->monto_pagado, 2) }} Bs.
                                     </span>
+                                </td>
+
+                                <td>
+                                    @if($aporte->restante_a_pagar > 0)
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 rounded-pill fw-bold">
+                                            - {{ number_format($aporte->restante_a_pagar, 2) }} Bs.
+                                        </span>
+                                    @else
+                                        <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-2 rounded-pill fw-bold text-muted">
+                                            0.00 Bs.
+                                        </span>
+                                    @endif
                                 </td>
 
                                 <td class="text-center">
@@ -200,7 +220,7 @@
 
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center py-5">
+                            <td colspan="9" class="text-center py-5">
                                 <div class="empty-state">
                                     <i class="bi bi-receipt"></i>
                                     <h5>No hay pagos registrados</h5>
@@ -213,6 +233,47 @@
             </table>
         </div>
 
+    </div>
+</div>
+
+<!-- Modal Exportar Reportes -->
+<div class="modal fade" id="exportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-modern">
+            <div class="modal-header-modern">
+                <div class="modal-title-wrapper">
+                    <i class="bi bi-file-earmark-spreadsheet modal-icon"></i>
+                    <h5 class="modal-title mb-0">Exportar Reporte de Pagos</h5>
+                </div>
+                <button type="button" class="btn-close-modern" data-bs-dismiss="modal" aria-label="Cerrar">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <form id="exportForm" action="{{ route('pagos.export.pdf') }}" method="GET" target="_blank">
+                <div class="modal-body-modern">
+                    <p class="text-muted"><small>Seleccione un rango de fechas. Si los deja vacíos, se exportarán todos los registros.</small></p>
+                    <div class="mb-3">
+                        <label class="info-label"><i class="bi bi-calendar"></i> Fecha Inicio</label>
+                        <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control mt-1">
+                    </div>
+                    <div class="mb-3">
+                        <label class="info-label"><i class="bi bi-calendar-check"></i> Fecha Fin</label>
+                        <input type="date" name="fecha_fin" id="fecha_fin" class="form-control mt-1">
+                    </div>
+                </div>
+                <div class="modal-footer-modern d-flex flex-column gap-2 border-top pt-3">
+                    <button type="button" class="btn btn-danger w-100" onclick="document.getElementById('exportForm').action='{{ route('pagos.export.pdf') }}'; document.getElementById('exportForm').submit();" data-bs-dismiss="modal">
+                        <i class="fas fa-file-pdf"></i> Generar Reporte PDF
+                    </button>
+                    <button type="button" class="btn btn-success w-100" onclick="document.getElementById('exportForm').action='{{ route('pagos.export.excel') }}'; document.getElementById('exportForm').submit();" data-bs-dismiss="modal">
+                        <i class="fas fa-file-excel"></i> Exportar Datos Excel
+                    </button>
+                    <button type="button" class="btn btn-light border w-100 mt-2" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 

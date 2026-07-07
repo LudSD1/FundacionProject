@@ -343,11 +343,11 @@ class Cursos extends BaseModel
     }
 
     /**
-     * Verifica si el curso tiene cupos ilimitados (cupos = 0)
+     * Verifica si el curso tiene cupos ilimitados (cupos = 0 o 99999)
      */
     public function esCuposIlimitados(): bool
     {
-        return (int) $this->cupos === 0;
+        return (int) $this->cupos === 0 || (int) $this->cupos >= 9999;
     }
 
     /**

@@ -19,6 +19,13 @@ class CourseContentSeeder extends Seeder
                 continue;
             }
 
+            // Si el curso ya tiene temas, lo saltamos para no arruinar los datos reales
+            $tieneTemas = DB::table('temas')->where('curso_id', $curso->id)->exists();
+            if ($tieneTemas) {
+                $this->command->info("Omitiendo (ya tiene temas reales): " . $curso->nombreCurso);
+                continue;
+            }
+
             $this->command->info("Generando contenido para el curso: " . $curso->nombreCurso);
             
             // Usaremos la fecha base del curso para fechar sus contenidos

@@ -26,24 +26,20 @@ class AnonimizarDatosSeeder extends Seeder
                 continue;
             }
 
-            // Cambiamos correos y contraseñas por defecto
-            $usuario->email = 'usuario' . $usuario->id . '@ejemplo.com';
+            // Generamos correos con apariencia real basados en su nombre y apellido
+            $nombreLimpio = strtolower(explode(' ', trim($usuario->name))[0]);
+            $apellidoLimpio = strtolower(explode(' ', trim($usuario->lastname1))[0]);
+            $usuario->email = $nombreLimpio . '.' . $apellidoLimpio . $usuario->id . '@gmail.com';
+            
             $usuario->password = Hash::make('12345678'); // Contraseña rápida para pruebas
             
-            // Opcional: También reemplazamos nombres, CIs y celulares para total privacidad
-            $usuario->name = 'Usuario';
-            $usuario->lastname1 = 'Anonimo';
-            $usuario->lastname2 = $usuario->id;
-            $usuario->CI = '00000' . $usuario->id;
-            $usuario->Celular = '70000000'; // Número falso
-
             $usuario->save();
             $contador++;
         }
 
         $this->command->info("¡Listo! Se han anonimizado los datos de $contador usuarios.");
         $this->command->info("Todos los usuarios no-administradores ahora se conectan con:");
-        $this->command->info("- Correo: usuario[ID]@ejemplo.com");
+        $this->command->info("- Correo: primer_nombre.primer_apellido[ID]@gmail.com (Ej: juan.perez5@gmail.com)");
         $this->command->info("- Contraseña: 12345678");
     }
 }

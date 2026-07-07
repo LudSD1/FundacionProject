@@ -20,7 +20,7 @@
                             @csrf
 
                             <div class="mb-3">
-                                <label for="email" class="form-label fw-semibold mb-2">Correo electrónico</label>
+                                <label for="email" class="form-label fw-semibold mb-2">Correo delectrónico</label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light border-end-0">
                                         <i class="bi bi-envelope"></i>
