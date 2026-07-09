@@ -447,7 +447,6 @@ class AdministradorController extends Controller
     }
     public function viewLogs()
     {
-        // Buscar el archivo de log más reciente
         $logPath = storage_path('logs');
         $logFiles = glob($logPath . '/admin-*.log');
 
@@ -459,14 +458,28 @@ class AdministradorController extends Controller
                 return filemtime($b) - filemtime($a);
             });
 
-            $logFile = $logFiles[0]; // Tomar el más reciente
+            $maxLogs = 200; // Obtener hasta 200 registros de logs recientes
 
-            if (file_exists($logFile)) {
-                $logContent = file_get_contents($logFile);
-                $logLines = explode("\n", $logContent);
+            foreach ($logFiles as $logFile) {
+                if (file_exists($logFile)) {
+                    $logContent = file_get_contents($logFile);
+                    
+                    // Separar cada log utilizando el patrón de fecha inicial [YYYY-MM-DD HH:MM:SS]
+                    $entries = preg_split('/(?=\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\])/', $logContent, -1, PREG_SPLIT_NO_EMPTY);
+                    
+                    // Invertir las entradas de este archivo para tener las más recientes primero
+                    $entries = array_reverse($entries);
 
-                // Procesar las últimas 100 líneas
-                $logs = array_slice(array_reverse($logLines), 0, 100);
+                    foreach ($entries as $entry) {
+                        $trimEntry = trim($entry);
+                        if ($trimEntry !== '') {
+                            $logs[] = $trimEntry;
+                        }
+                        if (count($logs) >= $maxLogs) {
+                            break 2; // Detener foreach anidados si alcanzamos el máximo
+                        }
+                    }
+                }
             }
         }
 

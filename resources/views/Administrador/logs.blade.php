@@ -85,39 +85,88 @@
                         $filteredLogs = array_filter($logs);
                         $totalLogs = count($filteredLogs);
                     @endphp
-
                     @foreach($filteredLogs as $index => $log)
                         @php
                             $logText = trim($log);
                             $logClass = 'default';
-                            $logLower = strtolower($logText);
-
-                            if (str_contains($logLower, 'error') || str_contains($logLower, 'exception')) {
-                                $logClass = 'error';
-                            } elseif (str_contains($logLower, 'warning')) {
-                                $logClass = 'warning';
-                            } elseif (str_contains($logLower, 'info')) {
-                                $logClass = 'info';
-                            } elseif (str_contains($logLower, 'success') || str_contains($logLower, 'completed')) {
-                                $logClass = 'success';
+                            
+                            $parsedDate = '';
+                            $parsedEnv = '';
+                            $parsedLevel = '';
+                            $parsedMsg = $logText;
+                            $parsedContext = '';
+                            
+                            // Extraer fecha "[2024-01-01 12:00:00]", entorno, nivel, mensaje y contexto (JSON/array al final)
+                            if (preg_match('/^\[(.*?)\]\s+(.*?)\.(.*?):\s+(.*?)(?:\s+(\{.*\}|\[.*\]))?$/', $logText, $matches)) {
+                                $parsedDate = $matches[1];
+                                $parsedEnv = $matches[2];
+                                $parsedLevel = $matches[3];
+                                $parsedMsg = trim($matches[4]);
+                                $parsedContext = isset($matches[5]) ? $matches[5] : '';
+                                
+                                $levelLower = strtolower($parsedLevel);
+                                if (in_array($levelLower, ['error', 'critical', 'alert', 'emergency', 'exception'])) {
+                                    $logClass = 'error';
+                                } elseif (in_array($levelLower, ['warning', 'notice'])) {
+                                    $logClass = 'warning';
+                                } elseif ($levelLower == 'info') {
+                                    $logClass = 'info';
+                                } elseif (in_array($levelLower, ['success', 'completed'])) {
+                                    $logClass = 'success';
+                                } else {
+                                    $logClass = 'default';
+                                }
+                            } else {
+                                $logLower = strtolower($logText);
+                                if (str_contains($logLower, 'error') || str_contains($logLower, 'exception')) {
+                                    $logClass = 'error';
+                                } elseif (str_contains($logLower, 'warning')) {
+                                    $logClass = 'warning';
+                                } elseif (str_contains($logLower, 'info')) {
+                                    $logClass = 'info';
+                                } elseif (str_contains($logLower, 'success') || str_contains($logLower, 'completed')) {
+                                    $logClass = 'success';
+                                }
                             }
 
                             $logNumber = $totalLogs - $index;
+                            
+                            try {
+                                $timeDisplay = $parsedDate ? \Carbon\Carbon::parse($parsedDate)->diffForHumans() : 'Fecha desconocida';
+                            } catch (\Exception $e) {
+                                $timeDisplay = 'Fecha desconocida';
+                            }
                         @endphp
 
                         <div class="log-entry-modern {{ $logClass }} mb-2 p-3 rounded-3 border-start border-4" data-log-type="{{ $logClass }}">
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <div class="flex-grow-1 overflow-hidden">
-                                    <code class="text-light small d-block text-break">{{ $logText }}</code>
+                                     @if($parsedDate)
+                                         <div class="mb-1">
+                                             <span class="badge {{ $logClass == 'error' ? 'bg-danger' : ($logClass == 'warning' ? 'bg-warning text-dark' : 'bg-primary') }} me-2">
+                                                 {{ strtoupper($parsedLevel) }}
+                                             </span>
+                                             <strong class="text-white">{{ $parsedMsg }}</strong>
+                                         </div>
+                                         @if($parsedContext && $parsedContext !== '[]')
+                                             @php
+                                                 $decoded = json_decode($parsedContext, true);
+                                                 $formattedJson = $decoded ? json_encode($decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $parsedContext;
+                                             @endphp
+                                             <div class="mt-2 bg-black p-2 rounded text-success small" style="white-space: pre-wrap; font-family: monospace;">{{ $formattedJson }}</div>
+                                         @endif
+                                     @else
+                                         <code class="text-light small d-block text-break">{{ $logText }}</code>
+                                     @endif
                                 </div>
                                 <span class="badge bg-secondary-subtle text-secondary small ms-3">#{{ $logNumber }}</span>
                             </div>
-                            <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex justify-content-between align-items-center mt-2 border-top border-secondary pt-2">
                                 <span class="text-white-50 small">
                                     <i class="bi bi-clock me-1"></i>
-                                    {{ \Carbon\Carbon::now()->subMinutes($index)->diffForHumans() }}
+                                    <span title="{{ $parsedDate }}">{{ $timeDisplay }}</span>
                                 </span>
-                                <button class="btn btn-sm btn-link text-white-50 p-0 text-decoration-none copy-log" data-log="{{ $logText }}">
+                                <button class="btn btn-sm btn-link text-white-50 p-0 text-decoration-none copy-log" data-log="{{ htmlspecialchars($logText) }}">
                                     <i class="bi bi-clipboard me-1"></i> Copiar
                                 </button>
                             </div>
