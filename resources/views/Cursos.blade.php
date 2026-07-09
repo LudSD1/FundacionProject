@@ -34,6 +34,7 @@
 </a>
 
 {{-- Temas y subtemas --}}
+<div class="accordion" id="accordionSidebarNav">
 @forelse($temas as $tema)
 @php
     $estaDesbloqueado = auth()->user()->hasRole('Docente') ||
@@ -41,7 +42,7 @@
 @endphp
 
 <div class="csb-tema-group">
-    <button class="csb-tema-toggle"
+    <button class="csb-tema-toggle collapsed" type="button"
             data-bs-toggle="collapse"
             data-bs-target="#sb-tema-{{ $tema->id }}"
             aria-expanded="false">
@@ -52,7 +53,7 @@
         <i class="bi bi-chevron-down csb-chevron"></i>
     </button>
 
-    <div class="collapse" id="sb-tema-{{ $tema->id }}">
+    <div class="collapse" id="sb-tema-{{ $tema->id }}" data-bs-parent="#accordionSidebarNav">
         @forelse($tema->subtemas as $subtema)
         @php
             $desbloqueado = auth()->user()->hasRole('Docente') ||
@@ -83,6 +84,7 @@
         <span>No hay temas disponibles</span>
     </span>
 @endforelse
+</div>
 
 {{-- Próximas actividades (solo cursos) --}}
 @if($cursos->tipo == 'curso')

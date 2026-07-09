@@ -118,7 +118,7 @@
 
             {{-- Cuerpo: lista de subtemas --}}
             <div class="collapse {{ $loop->first && $estaDesbloqueado ? 'show' : '' }}"
-                 id="cl-body-{{ $tema->id }}">
+                 id="cl-body-{{ $tema->id }}" data-bs-parent="#clCourseList">
 
                 @if($estaDesbloqueado)
                     @include('partials.cursos.tema_item', ['tema' => $tema, 'index' => $loop->index])

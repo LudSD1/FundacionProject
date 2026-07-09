@@ -75,7 +75,7 @@
             {{-- Contenido expandible del subtema --}}
             @if ($desbloqueado)
                 <div class="collapse {{ $subtemaIndex === 0 ? 'show' : '' }}"
-                     id="cl-content-{{ $subtema->id }}">
+                     id="cl-content-{{ $subtema->id }}" data-bs-parent="#cl-lessons-{{ $tema->id }}">
                     <div class="cl-lesson-content">
                         @include('partials.cursos.subtema_item', [
                             'subtema' => $subtema,

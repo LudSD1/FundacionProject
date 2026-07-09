@@ -296,7 +296,7 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <a href="{{ asset('storage/' . $cert->ruta_certificado) }}"
+                                        <a href="{{ route('verificar.certificado', ['codigo' => $cert->codigo_certificado]) }}"
                                            target="_blank"
                                            class="cert-download-btn"
                                            title="Ver certificado">
