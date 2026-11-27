@@ -60,10 +60,12 @@ class Cursos extends BaseModel
         'url', // URL amigable del curso
         'cupos_texto', // Texto descriptivo de cupos disponibles
         'registros_habilitados', // Habilitación automática de registros
+        'inscripcion_abierta',   // Inscripción disponible mientras el congreso esté activo
     ];
 
     /**
-     * Determina si los registros están habilitados automáticamente (1 hora antes de finalizar)
+     * Determina si los registros están habilitados automáticamente (3 horas antes de finalizar).
+     * Usado para la activación de certificados por el docente/admin.
      */
     public function getRegistrosHabilitadosAttribute(): bool
     {
@@ -72,11 +74,25 @@ class Cursos extends BaseModel
         }
 
         $fechaFin = Carbon::parse($this->fecha_fin);
-        $unaHoraAntes = $fechaFin->copy()->subHour();
+        $tresHorasAntes = $fechaFin->copy()->subHours(3);
         $ahora = now();
 
-        // Habilitar si ya estamos dentro de la última hora o si el evento ya terminó
-        return $ahora->greaterThanOrEqualTo($unaHoraAntes);
+        // Habilitar si ya estamos dentro de las últimas 3 horas o si el evento ya terminó
+        return $ahora->greaterThanOrEqualTo($tresHorasAntes);
+    }
+
+    /**
+     * Determina si la inscripción al congreso está abierta:
+     * el evento debe estar activo (aún no ha terminado).
+     */
+    public function getInscripcionAbiertaAttribute(): bool
+    {
+        if ($this->tipo !== 'congreso' || !$this->fecha_fin) {
+            return true;
+        }
+
+        // Abierta mientras el evento no haya finalizado
+        return now()->lessThanOrEqualTo(Carbon::parse($this->fecha_fin));
     }
 
     /**

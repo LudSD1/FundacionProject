@@ -255,9 +255,9 @@
                                                     <div class="alert alert-info border-0 shadow-sm text-center mb-0 py-3">
                                                         <i class="bi bi-clock-history fs-3 d-block mb-2"></i>
                                                         <h6 class="fw-bold mb-1">Registro Próximamente</h6>
-                                                        <p class="small mb-0">Los registros se habilitarán automáticamente 1 hora antes de finalizar el evento.</p>
+                                                        <p class="small mb-0">Los registros se habilitarán automáticamente 3 horas antes de finalizar el evento.</p>
                                                         <div class="mt-2 fw-bold text-primary">
-                                                            Habilitación: {{ \Carbon\Carbon::parse($cursos->fecha_fin)->subHour()->format('d/m/Y H:i') }}
+                                                            Habilitación: {{ \Carbon\Carbon::parse($cursos->fecha_fin)->subHours(3)->format('d/m/Y H:i') }}
                                                         </div>
                                                     </div>
                                                 @endif

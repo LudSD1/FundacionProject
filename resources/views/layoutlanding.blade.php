@@ -34,6 +34,7 @@
 
     @include('components.headerlanding')
 
+    <div id="app"></div>
 
     @yield('hero')
     @yield('main')

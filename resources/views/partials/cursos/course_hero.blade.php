@@ -261,7 +261,7 @@
                                             @else
                                                 <div class="ch-manage-item text-muted opacity-75">
                                                     <i class="bi bi-clock-history"></i>
-                                                    Activación automática en: {{ \Carbon\Carbon::parse($cursos->fecha_fin)->subHour()->diffForHumans() }}
+                                                    Activación automática en: {{ \Carbon\Carbon::parse($cursos->fecha_fin)->subHours(3)->diffForHumans() }}
                                                 </div>
                                             @endif
                                         @endif
