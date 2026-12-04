@@ -61,7 +61,7 @@
 @endif
 
 @if (auth()->user()->hasRole('Docente') || auth()->user()->hasRole('Estudiante'))
-    @include('estudiante.index')
+    @include('Estudiante.index')
 @endif
 
 

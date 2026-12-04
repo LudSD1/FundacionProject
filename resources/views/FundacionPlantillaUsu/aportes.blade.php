@@ -1,4 +1,4 @@
-@extends('estudiante.index')
+@extends('Estudiante.index')
 
 @section('title', 'Pagos — Historial de Aportes')
 

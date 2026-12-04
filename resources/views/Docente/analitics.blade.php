@@ -1,5 +1,5 @@
 
-@extends('estudiante.index')
+@extends('Estudiante.index')
 
 @section('content')
 
