@@ -48,8 +48,6 @@ class Cursos extends BaseModel
     protected $casts = [
         'estado' => 'boolean',
         'certificado' => 'boolean',
-    ];
-    protected $dates = [
         'fecha_ini',
         'fecha_fin',
         'deleted_at',

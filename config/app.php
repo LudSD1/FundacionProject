@@ -184,12 +184,6 @@ return [
         Barryvdh\DomPDF\ServiceProvider::class,
         ConsoleTVs\Charts\ChartsServiceProvider::class,
         Spatie\Permission\PermissionServiceProvider::class,
-
-        /*
-         * Package Service Providers...
-         */
-        BotMan\BotMan\BotManServiceProvider::class,
-
         /*
          * Application Service Providers...
          */
