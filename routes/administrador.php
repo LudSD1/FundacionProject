@@ -24,7 +24,7 @@ use App\Http\Controllers\EnrollmentTrendsController;
         Route::post('/cambiar-rol/{usuario}', [AdministradorController::class, 'cambiarRol'])->name('CambiarRolUser');
         Route::post('/reenviar-recibo/{id}', [AportesController::class, 'reenviarRecibo'])->name('recibo.reenviar')->middleware('auth');
         Route::post('/Curso/{id}', [CursosController::class, 'update'])->name('cursos.update');
-        Route::post('/ListadeCursos}', [CursosController::class, 'index'])->name('ListadeCursos');
+        Route::post('/ListadeCursos', [CursosController::class, 'index'])->name('ListadeCursos');
         Route::get('/import/users', [App\Http\Controllers\ImportController::class, 'showImportForm'])->name('import.users.form');
         Route::post('/import/users', [App\Http\Controllers\ImportController::class, 'importUsers'])->name('import.users');
         Route::get('/categorias', [CategoriaController::class, 'index'])->name('categorias.index');
