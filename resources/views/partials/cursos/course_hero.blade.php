@@ -537,7 +537,7 @@
             document.getElementById('edit_hora_inicio').value = this.dataset.horaInicio;
             document.getElementById('edit_hora_fin').value    = this.dataset.horaFin;
             document.getElementById('formEditarHorario').action =
-                "{{ route('horarios.update', '') }}/" + this.dataset.id;
+                "{{ route('horarios.update', '__ID__') }}".replace('__ID__', this.dataset.id);
         });
     });
 
